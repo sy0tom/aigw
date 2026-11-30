@@ -3,6 +3,7 @@
   "scripts": {
     "prepare": "lefthook install",
     "dev": "bun run --hot src/server.ts",
+    "typecheck": "bun check",
     "lint": "bun run lint:ts && bun run lint:md",
     "lint:ts": "oxlint --deny-warnings",
     "lint:md": "markdownlint-cli2 \"**/*.md\"",
