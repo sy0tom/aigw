@@ -1,0 +1,34 @@
+# aigw
+
+Bun と Hono で動く HTTP サーバー。
+
+## 使い方
+
+[Bun](https://bun.com/) が要る。
+
+```bash
+bun install
+bun run dev
+```
+
+<http://localhost:3000> で起動する。
+
+## 開発
+
+| コマンド               | 内容                                    |
+| ---------------------- | --------------------------------------- |
+| `bun run dev`          | ホットリロードで起動する                |
+| `bun run lint`         | oxlint と markdownlint で lint する     |
+| `bun run format`       | Prettier で整形する                     |
+| `bun run format:check` | Prettier の整形が済んでいるかを確かめる |
+
+commit の前に lefthook が lint と整形のチェックを実行する。
+
+## ドキュメント
+
+| ドキュメント                                               | 内容                       |
+| ---------------------------------------------------------- | -------------------------- |
+| [docs/spec/](docs/spec/README.md)                          | API の仕様                 |
+| [docs/develop/setup.md](docs/develop/setup.md)             | 開発環境のセットアップ     |
+| [docs/develop/techstack.md](docs/develop/techstack.md)     | 技術スタックとソースの構成 |
+| [docs/develop/test-policy.md](docs/develop/test-policy.md) | テストの方針               |
