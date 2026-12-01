@@ -23,3 +23,15 @@ updates:
       - dependabot
       - bun
       - security
+
+  # 通常の更新は Renovate が担当する。このエントリは security updates の設定(ラベル)にだけ使う
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    labels:
+      - dependencies
+      - dependabot
+      - docker
+      - security

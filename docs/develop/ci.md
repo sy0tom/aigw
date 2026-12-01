@@ -8,6 +8,7 @@
 | `typecheck`            | `bun run typecheck`                                                       |
 | `validate`             | `renovate-config-validator --strict` で `renovate.json` を検証する        |
 | `lint`                 | `bun run lint`(oxlint と markdownlint)と `bun run format:check`           |
+| `docker`               | `docker build` でイメージをビルドできるかを確かめる                       |
 | `actions-lock`         | `gh actions-lock --verify` で `actions.lock` が古くないかを確かめる       |
 | `dependabot-automerge` | Dependabot の PR に更新の種類のラベルを付け、minor と patch を merge する |
 

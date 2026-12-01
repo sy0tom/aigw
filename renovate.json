@@ -5,7 +5,7 @@
   "semanticCommits": "enabled",
   "minimumReleaseAge": "3 days",
   "internalChecksFilter": "strict",
-  "enabledManagers": ["bun", "github-actions"],
+  "enabledManagers": ["bun", "github-actions", "dockerfile"],
   "constraints": {
     "ghActionsLock": "v0.5.1"
   },
@@ -22,6 +22,10 @@
     {
       "matchManagers": ["github-actions"],
       "addLabels": ["github-actions"]
+    },
+    {
+      "matchManagers": ["dockerfile"],
+      "addLabels": ["docker"]
     },
     {
       "matchUpdateTypes": ["major"],
