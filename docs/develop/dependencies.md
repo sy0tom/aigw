@@ -2,15 +2,18 @@
 
 依存の更新の PR は、Renovate と Dependabot が作る。
 
-| ツール     | 担当すること                                                              | 設定                                                   |
-| ---------- | ------------------------------------------------------------------------- | ------------------------------------------------------ |
-| Renovate   | `package.json` と `bun.lock`、`.github/workflows/` の action、runner、Bun | [renovate.json](../../renovate.json)                   |
-| Dependabot | すべての依存のセキュリティ更新                                            | [.github/dependabot.yml](../../.github/dependabot.yml) |
+| ツール     | 担当すること                                                                                               | 設定                                                   |
+| ---------- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| Renovate   | `package.json` と `bun.lock`、`.github/workflows/` の action、runner、Bun、`Dockerfile` のベースのイメージ | [renovate.json](../../renovate.json)                   |
+| Dependabot | すべての依存のセキュリティ更新                                                                             | [.github/dependabot.yml](../../.github/dependabot.yml) |
 
 - リリースから 3 日経ってから PR を作る(Renovate の `minimumReleaseAge`)。
 - Renovate は、action の更新と同じ PR で `actions.lock` も作り直す。
   `gh actions-lock` のバージョンは `renovate.json` の `constraints.ghActionsLock` で固定し、
   CI の `actions-lock` のジョブと同じバージョンにそろえる。
+- `Dockerfile` の `oven/bun` のタグと、CI の `oven-sh/setup-bun` の `bun-version` は、
+  同じ Bun のバージョンにそろえる。
+  Renovate は別の PR で更新するので、片方を merge したらもう片方も合わせる。
 - Renovate の PR のタイトルは Conventional Commits にする(`semanticCommits`)。
 - Renovate は `vulnerabilityAlerts` を無効にしている。
   セキュリティ更新は、Dependabot alerts で検知し、Dependabot security updates が PR を作る。
@@ -31,10 +34,10 @@
 
 ## ラベル
 
-| ラベル                    | 付ける PR                      |
-| ------------------------- | ------------------------------ |
-| `dependencies`            | すべての依存の更新             |
-| `renovate`、`dependabot`  | 作ったツール                   |
-| `bun`、`github-actions`   | 更新したファイル(マネージャー) |
-| `major`、`minor`、`patch` | 更新の種類                     |
-| `security`                | Dependabot のセキュリティ更新  |
+| ラベル                            | 付ける PR                      |
+| --------------------------------- | ------------------------------ |
+| `dependencies`                    | すべての依存の更新             |
+| `renovate`、`dependabot`          | 作ったツール                   |
+| `bun`、`github-actions`、`docker` | 更新したファイル(マネージャー) |
+| `major`、`minor`、`patch`         | 更新の種類                     |
+| `security`                        | Dependabot のセキュリティ更新  |

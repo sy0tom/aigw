@@ -13,6 +13,19 @@ bun run dev
 
 <http://localhost:3000> で起動する。
 
+Docker で動かす場合は、イメージをビルドしてから起動する。
+
+```bash
+docker build --pull -t aigw .
+docker run -d -p 3000:3000 aigw
+```
+
+リリースしたイメージは GHCR にある。
+
+```bash
+docker run -d -p 3000:3000 ghcr.io/sy0tom/aigw:latest
+```
+
 ## 開発
 
 | コマンド               | 内容                                    |
