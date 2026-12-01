@@ -16,6 +16,8 @@ Bun と Hono で動く HTTP サーバー。
 
 | いつ読むか                                                | ファイル                                                     |
 | --------------------------------------------------------- | ------------------------------------------------------------ |
+| 機能要件、非機能要件を確かめる、変える                    | [docs/requirements/README.md](docs/requirements/README.md)   |
+| 設計の判断を確かめる、記録する                            | [docs/adr/README.md](docs/adr/README.md)                     |
 | API の仕様を確かめる、変える                              | [docs/spec/README.md](docs/spec/README.md)                   |
 | 開発環境を用意する、コマンドを実行する                    | [docs/develop/setup.md](docs/develop/setup.md)               |
 | ファイルを追加する、技術スタックを確かめる                | [docs/develop/techstack.md](docs/develop/techstack.md)       |

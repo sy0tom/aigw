@@ -42,6 +42,8 @@ commit の前に lefthook が lint と整形のチェックを実行する。
 
 | ドキュメント                                                 | 内容                                    |
 | ------------------------------------------------------------ | --------------------------------------- |
+| [docs/requirements/](docs/requirements/README.md)            | 機能要件と非機能要件                    |
+| [docs/adr/](docs/adr/README.md)                              | 設計の判断の記録(ADR)                   |
 | [docs/spec/](docs/spec/README.md)                            | API の仕様                              |
 | [docs/develop/setup.md](docs/develop/setup.md)               | 開発環境のセットアップ                  |
 | [docs/develop/techstack.md](docs/develop/techstack.md)       | 技術スタックとソースの構成              |
