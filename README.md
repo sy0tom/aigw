@@ -20,6 +20,12 @@ docker build --pull -t aigw .
 docker run -d -p 3000:3000 aigw
 ```
 
+`main` のイメージは GHCR にある。
+
+```bash
+docker run -d -p 3000:3000 ghcr.io/sy0tom/aigw:latest
+```
+
 ## 開発
 
 | コマンド               | 内容                                    |

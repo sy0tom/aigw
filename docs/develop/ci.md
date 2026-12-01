@@ -10,7 +10,23 @@
 | `lint`                 | `bun run lint`(oxlint と markdownlint)と `bun run format:check`           |
 | `docker`               | `docker build` でイメージをビルドできるかを確かめる                       |
 | `actions-lock`         | `gh actions-lock --verify` で `actions.lock` が古くないかを確かめる       |
+| `docker-push`          | `main` への push のときだけ、イメージを GHCR に push する                 |
 | `dependabot-automerge` | Dependabot の PR に更新の種類のラベルを付け、minor と patch を merge する |
+
+## イメージの公開
+
+`main` への push で、`docker-push` のジョブが
+[GHCR](https://github.com/sy0tom/aigw/pkgs/container/aigw) にイメージを push する。
+ほかのジョブがすべて通ったときだけ動く。
+
+| タグ       | 指す commit                 |
+| ---------- | --------------------------- |
+| `<commit>` | その commit の SHA(40 文字) |
+| `latest`   | `main` の最新の commit      |
+
+- login は `GITHUB_TOKEN`(`packages: write`)で行う。secret は要らない。
+- 最初の push の後に、パッケージの公開範囲を確かめる。
+  private なら、パッケージの設定(Package settings)で public に変える。
 
 ## action の固定
 
