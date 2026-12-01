@@ -1,13 +1,16 @@
-# CI の oven-sh/setup-bun の bun-version とそろえる
-FROM oven/bun:1.4.5 AS base
-WORKDIR /usr/src/app
+# oven/bun のタグは、CI の oven-sh/setup-bun の bun-version とそろえる
 
-FROM base AS install
+# 依存が純粋な JavaScript なので、ビルドする側のアーキテクチャでインストールしてよい。
+# これで最終のステージに RUN がなくなり、arm64 のイメージを QEMU なしで作れる。
+# ネイティブのモジュールを依存に足すときは、ターゲットのアーキテクチャでインストールし直す
+FROM --platform=$BUILDPLATFORM oven/bun:1.4.5 AS install
+WORKDIR /usr/src/app
 COPY package.json bun.lock ./
 # prepare の lefthook install は、devDependencies と .git がないので動かさない
 RUN bun install --frozen-lockfile --production --ignore-scripts
 
-FROM base AS release
+FROM oven/bun:1.4.5 AS release
+WORKDIR /usr/src/app
 # oven/bun のラベルを上書きする。source と revision は CI の docker build で付ける
 LABEL org.opencontainers.image.title="aigw" \
       org.opencontainers.image.description="Bun と Hono で動く HTTP サーバー" \

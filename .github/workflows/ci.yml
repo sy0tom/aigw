@@ -17,71 +17,11 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  typecheck:
-    runs-on: ubuntu-26.04
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v7.0.1
-        with:
-          persist-credentials: false
-      - uses: oven-sh/setup-bun@v2.2.0
-        with:
-          bun-version: 1.4.5
-      - run: bun install --frozen-lockfile
-      - run: bun run typecheck
-
-  validate:
-    runs-on: ubuntu-26.04
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v7.0.1
-        with:
-          persist-credentials: false
-      - uses: oven-sh/setup-bun@v2.2.0
-        with:
-          bun-version: 1.4.5
-      - run: bun x --package renovate renovate-config-validator --strict
-
-  lint:
-    runs-on: ubuntu-26.04
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v7.0.1
-        with:
-          persist-credentials: false
-      - uses: oven-sh/setup-bun@v2.2.0
-        with:
-          bun-version: 1.4.5
-      - run: bun install --frozen-lockfile
-      - run: bun run lint
-      - run: bun run format:check
-
-  docker:
-    runs-on: ubuntu-26.04
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v7.0.1
-        with:
-          persist-credentials: false
-      - run: docker build --pull -t aigw .
-
-  actions-lock:
-    runs-on: ubuntu-26.04
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v7.0.1
-        with:
-          persist-credentials: false
-      # renovate.json の constraints.ghActionsLock とそろえる
-      - run: gh extension install github/gh-actions-lock --pin v0.5.1
-        env:
-          GH_TOKEN: ${{ github.token }}
-      - run: gh actions-lock --verify
-        env:
-          GH_TOKEN: ${{ github.token }}
+  checks:
+    uses: ./.github/workflows/checks.yml
 
   dependabot-automerge:
-    needs: [typecheck, validate, lint, docker, actions-lock]
+    needs: [checks]
     if: github.event.pull_request.user.login == 'dependabot[bot]'
     runs-on: ubuntu-26.04
     timeout-minutes: 5

@@ -20,7 +20,7 @@ docker build --pull -t aigw .
 docker run -d -p 3000:3000 aigw
 ```
 
-リリースしたイメージは GHCR にある。
+リリースしたイメージは GHCR にある(`linux/amd64` と `linux/arm64`)。
 
 ```bash
 docker run -d -p 3000:3000 ghcr.io/sy0tom/aigw:latest
