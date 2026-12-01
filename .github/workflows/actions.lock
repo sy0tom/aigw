@@ -3,10 +3,11 @@
 # Docs: https://gh.io/actions-lockfile
 version: 'v0.0.3'
 workflows:
-    '.github/workflows/ci.yml':
+    '.github/workflows/checks.yml':
         - 'actions/checkout@v7.0.1'
-        - 'dependabot/fetch-metadata@v3.1.0'
         - 'oven-sh/setup-bun@v2.2.0'
+    '.github/workflows/ci.yml':
+        - 'dependabot/fetch-metadata@v3.1.0'
     '.github/workflows/release.yml':
         - 'actions/checkout@v7.0.1'
 dependencies:
