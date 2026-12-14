@@ -13,9 +13,13 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  checks:
+    uses: ./.github/workflows/checks.yml
+
   docker-push:
+    needs: [checks]
     runs-on: ubuntu-26.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     permissions:
       contents: read
       packages: write
@@ -26,7 +30,7 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
-      # タグの push では CI が動かないので、CI を通った main の commit かを確かめる
+      # main に merge した commit だけを公開する
       - run: git merge-base --is-ancestor "$GITHUB_SHA" origin/main
       - id: version
         run: |
@@ -40,16 +44,23 @@ jobs:
       - run: echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
         env:
           GH_TOKEN: ${{ github.token }}
-      # source のラベルで、GHCR のパッケージをこのリポジトリに紐づける
+      # 既定の docker のドライバーは、複数のアーキテクチャを 1 回で push できない
+      - run: docker buildx create --use --driver docker-container
+      # source のラベルで、GHCR のパッケージをこのリポジトリに紐づける。
+      # 複数のアーキテクチャのイメージでは、GHCR は index の annotation を読む
       - run: |
+          source="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
           # shellcheck disable=SC2086
-          docker build --pull \
-            --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+          docker buildx build --pull --push \
+            --platform linux/amd64,linux/arm64 \
+            --label "org.opencontainers.image.source=$source" \
             --label "org.opencontainers.image.revision=$GITHUB_SHA" \
             --label "org.opencontainers.image.version=$VERSION" \
             --label "org.opencontainers.image.created=$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            --annotation "index:org.opencontainers.image.source=$source" \
+            --annotation "index:org.opencontainers.image.description=Bun と Hono で動く HTTP サーバー" \
+            --annotation "index:org.opencontainers.image.licenses=MIT" \
             $TAGS .
         env:
           VERSION: ${{ steps.version.outputs.version }}
           TAGS: ${{ steps.version.outputs.tags }}
-      - run: docker push --all-tags "$IMAGE"
