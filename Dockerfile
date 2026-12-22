@@ -1,5 +1,5 @@
 # CI の oven-sh/setup-bun の bun-version とそろえる
-FROM oven/bun:1.4.5 AS base
+FROM oven/bun:1.5.0 AS base
 WORKDIR /usr/src/app
 
 FROM base AS install
